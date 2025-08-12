@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Случайный цвет</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      font-size: 2em;
+      color: white;
+      user-select: none;
+      cursor: pointer;
+      transition: background-color 0.5s ease;
+    }
+  </style>
+</head>
+<body onclick="changeColor()">
+  <div id="color-code"></div>
+
+  <script>
+    function getRandomColor() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function changeColor() {
+      const color = getRandomColor();
+      document.body.style.backgroundColor = color;
+      document.getElementById("color-code").textContent = color;
+    }
+
+    // Установить первый цвет при загрузке
+    changeColor();
+  </script>
+</body>
+</html>
